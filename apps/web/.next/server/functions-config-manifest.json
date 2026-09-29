@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/activity": {},
+    "/api/agent/run": {},
+    "/api/agent/sessions": {},
+    "/api/agent/sessions/[id]": {},
+    "/api/approvals": {},
+    "/api/approvals/[id]/approve": {},
+    "/api/approvals/[id]/cancel": {},
+    "/api/approvals/[id]/reject": {},
+    "/api/auth/login": {},
+    "/api/auth/logout": {},
+    "/api/auth/session": {},
+    "/api/auth/signup": {},
+    "/api/chat": {},
+    "/api/knowledge": {},
+    "/api/labs": {},
+    "/api/network/devices": {},
+    "/api/network/environments": {},
+    "/api/projects": {},
+    "/api/projects/[id]": {},
+    "/api/settings": {},
+    "/api/tools": {},
+    "/api/tools/execute": {}
+  }
+}

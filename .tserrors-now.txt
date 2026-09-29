@@ -1,0 +1,15 @@
+﻿cli/src/commands/knowledge.ts(22,83): error TS2345: Argument of type '(string | number)[][]' is not assignable to parameter of type 'string[][]'.
+cli/src/commands/learn.ts(46,22): error TS2339: Property 'totalChunks' does not exist on type 'KnowledgeStats'.
+cli/src/commands/learn.ts(47,37): error TS2339: Property 'totalChunks' does not exist on type 'KnowledgeStats'.
+cli/src/commands/learn.ts(47,72): error TS2339: Property 'totalSources' does not exist on type 'KnowledgeStats'.
+cli/src/commands/learn.ts(61,36): error TS2339: Property 'collection' does not exist on type 'KnownImportResult'.
+cli/src/commands/tasks.ts(2,69): error TS2307: Cannot find module './../../../ui' or its corresponding type declarations.
+cli/src/commands/tasks.ts(4,61): error TS2304: Cannot find name 'ParsedArgs'.
+cli/src/commands/tasks.ts(6,25): error TS2339: Property 'activity' does not exist on type 'BYAIRuntime'.
+cli/src/commands/tasks.ts(11,38): error TS7006: Parameter 't' implicitly has an 'any' type.
+cli/src/commands/tools.ts(6,13): error TS2339: Property 'length' does not exist on type 'Promise<{ id: string; name: string; description: string; category: string; risk: RiskLevel; permission: string; enabled: boolean; }[]>'.
+cli/src/commands/tools.ts(11,19): error TS2488: Type 'Promise<{ id: string; name: string; description: string; category: string; risk: RiskLevel; permission: string; enabled: boolean; }[]>' must have a '[Symbol.iterator]()' method that returns an iterator.
+cli/src/commands/tools.ts(21,26): error TS2339: Property 'length' does not exist on type 'Promise<{ id: string; name: string; description: string; category: string; risk: RiskLevel; permission: string; enabled: boolean; }[]>'.
+cli/src/shell.ts(95,40): error TS2554: Expected 1 arguments, but got 2.
+packages/agent/src/AgentRunner.ts(50,24): error TS2532: Object is possibly 'undefined'.
+packages/agent/src/AgentRunner.ts(50,24): error TS2722: Cannot invoke an object which is possibly 'undefined'.

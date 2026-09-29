@@ -1,0 +1,347 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  role         String   @default("user")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  projects       Project[]
+  sessions       AgentSession[]
+  approvals      ApprovalRequest[]
+  toolExecutions ToolExecution[]
+  memories       Memory[]
+  activityLogs   ActivityLog[]     @relation("ActivityLogOwner")
+  authSessions   AuthSession[]
+
+  @@index([email])
+}
+
+model AuthSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  description String?
+  path        String
+  language    String?
+  framework   String?
+  ownerId     String
+  owner       User          @relation(fields: [ownerId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  files       ProjectFile[]
+
+  @@index([ownerId])
+}
+
+model ProjectFile {
+  id           String   @id @default(cuid())
+  projectId    String
+  project      Project  @relation(fields: [projectId], references: [id])
+  path         String
+  content      String?  @db.Text
+  language     String?
+  modified     Boolean  @default(false)
+  lastModified DateTime @default(now())
+
+  @@unique([projectId, path])
+}
+
+model AgentSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String?
+  status    String   @default("active")
+  context   Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages  AgentMessage[]
+  tasks     AgentTask[]
+  approvals ApprovalRequest[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model AgentMessage {
+  id          String       @id @default(cuid())
+  sessionId   String
+  session     AgentSession @relation(fields: [sessionId], references: [id])
+  role        String
+  content     String       @db.Text
+  toolCalls   Json?
+  toolResults Json?
+  createdAt   DateTime     @default(now())
+
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model AgentTask {
+  id        String       @id @default(cuid())
+  sessionId String
+  session   AgentSession @relation(fields: [sessionId], references: [id])
+  goal      String       @db.Text
+  status    String       @default("pending")
+  plan      Json?
+  steps     Json?
+  error     String?      @db.Text
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([sessionId])
+  @@index([status])
+}
+
+model Tool {
+  id           String   @id @default(cuid())
+  name         String
+  description  String   @db.Text
+  category     String
+  riskLevel    String
+  permission   String?
+  inputSchema  Json
+  outputSchema Json?
+  enabled      Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  executions ToolExecution[]
+
+  @@index([category])
+}
+
+model ToolExecution {
+  id        String   @id @default(cuid())
+  toolId    String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  sessionId String?
+  input     Json
+  output    Json?
+  error     String?  @db.Text
+  status    String   @default("pending")
+  approved  Boolean  @default(false)
+  duration  Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tool Tool? @relation(fields: [toolId], references: [id])
+
+  @@index([userId])
+  @@index([toolId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Permission {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  riskLevel String
+  scope     String?
+  granted   Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model ApprovalRequest {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id])
+  sessionId String?
+  session   AgentSession? @relation(fields: [sessionId], references: [id])
+  toolId    String
+  risk      String
+  reason    String        @db.Text
+  status    String        @default("pending")
+  input     Json
+  expiresAt DateTime
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([userId, status])
+  @@index([status])
+}
+
+model KnowledgeSource {
+  id           String               @id @default(cuid())
+  name         String
+  type         String
+  path         String?
+  url          String?
+  content      String?              @db.Text
+  status       String               @default("READY")
+  hash         String
+  sizeBytes    Int                  @default(0)
+  error        String?              @db.Text
+  collectionId String?
+  collection   KnowledgeCollection? @relation(fields: [collectionId], references: [id])
+  metadata     Json                 @default("{}")
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  chunks KnowledgeChunk[]
+
+  @@index([collectionId])
+  @@index([hash])
+}
+
+model KnowledgeCollection {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  sources KnowledgeSource[]
+}
+
+model KnowledgeChunk {
+  id         String          @id @default(cuid())
+  sourceId   String
+  source     KnowledgeSource @relation(fields: [sourceId], references: [id])
+  content    String          @db.Text
+  embedding  Float[]
+  page       Int?
+  lineStart  Int?
+  lineEnd    Int?
+  header     String?
+  language   String?
+  metadata   Json            @default("{}")
+  chunkIndex Int
+  createdAt  DateTime        @default(now())
+
+  @@index([sourceId])
+}
+
+model Memory {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id])
+  category        String
+  key             String
+  value           Json
+  source          String?
+  confidence      Float     @default(1.0)
+  confidenceLevel String? // HIGH | MEDIUM | LOW
+  importance      Int       @default(1)
+  projectId       String?
+  lastUsedAt      DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([userId, category, key])
+  @@index([userId])
+}
+
+model NetworkEnvironment {
+  id          String   @id @default(cuid())
+  name        String
+  description String?  @db.Text
+  authorized  Boolean  @default(false)
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  devices AuthorizedDevice[]
+
+  @@index([authorized])
+}
+
+model AuthorizedDevice {
+  id            String             @id @default(cuid())
+  environmentId String
+  environment   NetworkEnvironment @relation(fields: [environmentId], references: [id])
+  name          String
+  host          String
+  authorized    Boolean            @default(false)
+  metadata      Json               @default("{}")
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  services Service[]
+
+  @@unique([environmentId, host])
+}
+
+model Service {
+  id        String           @id @default(cuid())
+  deviceId  String
+  device    AuthorizedDevice @relation(fields: [deviceId], references: [id])
+  name      String
+  port      Int?
+  protocol  String?
+  status    String           @default("unknown")
+  metadata  Json             @default("{}")
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model NetworkPermission {
+  id            String   @id @default(cuid())
+  environmentId String
+  userId        String?
+  action        String
+  granted       Boolean  @default(true)
+  createdAt     DateTime @default(now())
+}
+
+model Lab {
+  id          String   @id @default(cuid())
+  name        String
+  description String?  @db.Text
+  image       String?
+  status      String   @default("stopped")
+  config      Json     @default("{}")
+  resources   Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation("ActivityLogOwner", fields: [userId], references: [id])
+  sessionId String?
+  tool      String?
+  action    String
+  args      Json?
+  result    String?
+  status    String
+  approved  Boolean  @default(false)
+  duration  Int?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value Json
+  type  String @default("string")
+}

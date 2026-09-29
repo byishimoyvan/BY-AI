@@ -1,0 +1,43 @@
+﻿{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "baseUrl": ".",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["apps/web/src/*"],
+      "@by-ai-lab/shared": ["./packages/shared/src/index.ts"],
+      "@by-ai-lab/database": ["./packages/database/src/index.ts"],
+      "@by-ai-lab/security": ["./packages/security/src/index.ts"],
+      "@by-ai-lab/ai": ["./packages/ai/src/index.ts"],
+      "@by-ai-lab/agent": ["./packages/agent/src/index.ts"],
+      "@by-ai-lab/tools": ["./packages/tools/src/index.ts"],
+      "@by-ai-lab/ui": ["./packages/ui/src/index.ts"],
+      "@by-ai-lab/memory": ["./packages/memory/src/index.ts"],
+      "@by-ai-lab/knowledge": ["./packages/knowledge/src/index.ts"],
+      "@by-ai-lab/companion": ["./packages/companion/src/index.ts"],
+      "@by-ai-lab/executor": ["./services/executor/src/index.ts"],
+      "@by-ai-lab/scheduler": ["./services/scheduler/src/index.ts"],
+      "@by-ai-lab/control": ["./services/control/src/index.ts"],
+      "@by-ai-lab/runtime": ["./runtime/src/index.ts"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

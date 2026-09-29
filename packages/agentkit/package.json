@@ -1,0 +1,23 @@
+{
+  "name": "@by-ai-lab/agentkit",
+  "version": "0.1.0",
+  "description": "BY AI autonomous agent toolkit: tool registry policy, workspace guard, tool executor, action journal, artifacts, recovery, task planner/graph, approval manager, verification engine and the agent runtime. Extends — never replaces — packages/agent, packages/tools and packages/security.",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@by-ai-lab/security": "*",
+    "@by-ai-lab/shared": "*",
+    "@by-ai-lab/tools": "*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}

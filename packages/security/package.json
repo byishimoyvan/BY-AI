@@ -1,0 +1,17 @@
+{
+  "name": "@by-ai-lab/security",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@by-ai-lab/shared": "*",
+    "@by-ai-lab/database": "*",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

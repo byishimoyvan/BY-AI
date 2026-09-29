@@ -1,0 +1,26 @@
+{
+  "name": "@by-ai-lab/runtime",
+  "version": "1.0.0",
+  "description": "BY AI local agent runtime (controller, security, services, agent host)",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@by-ai-lab/agent": "*",
+    "@by-ai-lab/ai": "*",
+    "@by-ai-lab/database": "*",
+    "@by-ai-lab/executor": "*",
+    "@by-ai-lab/knowledge": "*",
+    "@by-ai-lab/localai": "*",
+    "@by-ai-lab/memory": "*",
+    "@by-ai-lab/agentkit": "*",
+    "@by-ai-lab/router": "*",
+    "@by-ai-lab/security": "*",
+    "@by-ai-lab/tools": "*"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

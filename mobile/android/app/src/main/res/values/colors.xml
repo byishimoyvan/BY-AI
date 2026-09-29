@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BY AI brand colors: premium dark + gold. -->
+    <color name="byai_bg">#0B0B0D</color>
+    <color name="byai_bg_elevated">#141417</color>
+    <color name="byai_gold">#E7B34A</color>
+    <color name="byai_gold_dim">#8A6D1F</color>
+    <color name="byai_text">#F2EFE6</color>
+    <color name="byai_text_dim">#9A958A</color>
+    <color name="byai_ok">#3FA65B</color>
+    <color name="byai_danger">#D64545</color>
+</resources>

@@ -1,0 +1,73 @@
+{
+  "name": "by-ai-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BY AI LAB - AI-powered development, learning, automation, and authorized network laboratory",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*",
+    "cli",
+    "runtime"
+  ],
+  "bin": {
+    "byai": "cli/bin/byai.cjs"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspace=apps/web",
+    "byai": "tsx cli/src/index.ts",
+    "lint": "eslint . --ext .ts,.tsx",
+    "test": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run db:migrate --workspace=packages/database",
+    "db:seed": "npm run db:seed --workspace=packages/database",
+    "db:generate": "npm run db:generate --workspace=packages/database",
+    "desktop": "npm run build --workspace=@by-ai-lab/desktop && electron apps/desktop",
+    "desktop:dev": "npm run dev --workspace=@by-ai-lab/desktop",
+    "desktop:build": "npm run build --workspace=@by-ai-lab/desktop",
+    "desktop:update": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/update-desktop.ps1",
+    "desktop:check": "npm run byai -- desktop check",
+    "relay:dev": "npm run dev --workspace=@by-ai-lab/relay",
+    "relay:start": "npm run start --workspace=@by-ai-lab/relay",
+    "mobile:build": "tsx cli/src/index.ts mobile build",
+    "mobile:debug": "tsx cli/src/index.ts mobile build",
+    "mobile:release": "tsx cli/src/index.ts mobile build --release",
+    "desktop:package": "npm run package --workspace=@by-ai-lab/desktop",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.41.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.11.0",
+    "@types/qrcode": "^1.5.6",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "^14.1.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jsdom": "^30.1.1",
+    "prettier": "^3.2.4",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "embedded-postgres": "^18.4.0-beta.17",
+    "zod": "^3.25.76"
+  },
+  "allowScripts": {
+    "electron@44.4.5": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true
+  }
+}

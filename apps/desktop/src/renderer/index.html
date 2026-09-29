@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BY AI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="crt" aria-hidden="true"></div>
+
+    <header class="titlebar" id="titlebar">
+      <div class="brand">
+        <span class="brand-mark">BY</span>
+        <span class="brand-text">
+          <strong>BY AI</strong>
+          <em id="brand-sub">Your AI. Your knowledge. Your control.</em>
+        </span>
+      </div>
+      <div class="titlebar-status">
+        <span class="pill" id="pill-ai" data-state="boot" title="Local AI status — click to open the Local AI panel">AI: …</span>
+        <span class="pill" id="pill-runtime" data-state="boot">RUNTIME BOOTING</span>
+        <span class="pill" id="pill-security" data-state="unknown">SECURITY ?</span>
+        <span class="pill" id="pill-voice" data-state="off">MIC OFF</span>
+        <button class="pill pill-action" id="pill-notifications" type="button" title="Notification Center">BELL 0</button>
+        <button class="pill pill-action pill-dev" id="pill-dev" type="button" title="Developer Diagnostics">DEV</button>
+      </div>
+
+      <!-- Developer diagnostics drawer (technical info lives here, never in chat) -->
+      <div class="notif-center diag-center" id="diag-center" hidden>
+        <div class="notif-head">
+          <strong>DEVELOPER DIAGNOSTICS</strong>
+          <label class="diag-devmode"><input type="checkbox" id="diag-devmode" /> Developer Mode (mirror internals in chat)</label>
+        </div>
+        <div class="notif-head diag-tools">
+          <input id="diag-search" class="mini-input" type="search" placeholder="Filter diagnostics" aria-label="Filter diagnostics" />
+          <button class="btn btn-ghost" id="btn-diag-export" type="button">EXPORT</button>
+          <button class="btn btn-ghost" id="btn-diag-clear" type="button">CLEAR</button>
+        </div>
+        <div id="diag-list" class="notif-list diag-list">
+          <p class="muted">No diagnostic entries.</p>
+        </div>
+      </div>
+
+      <!-- Notification Center drawer -->
+      <div class="notif-center" id="notif-center" hidden>
+        <div class="notif-head">
+          <strong>NOTIFICATION CENTER</strong>
+          <button class="btn btn-ghost" id="btn-notif-clear" type="button">MARK ALL READ</button>
+        </div>
+        <div id="notif-center-list" class="notif-list">
+          <p class="muted">No notifications.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel" id="panel-chat">
+          <h2>CHAT HISTORY</h2>
+          <div class="row">
+            <button class="btn btn-ghost" id="btn-new-chat" type="button" title="Start a new conversation">NEW CHAT</button>
+          </div>
+          <input
+            id="chat-search"
+            class="mini-input"
+            type="search"
+            maxlength="200"
+            placeholder="Search conversations"
+            aria-label="Search conversations"
+          />
+          <ul class="chat-list" id="chat-list"></ul>
+        </section>
+
+        <section class="panel" id="panel-project">
+          <h2>PROJECT</h2>
+          <dl class="kv" id="project-kv"></dl>
+        </section>
+
+        <section class="panel" id="panel-task">
+          <h2>TASK STATUS</h2>
+          <div class="task-now" id="task-now">IDLE &mdash; no agent task running</div>
+          <ul class="task-list" id="task-list"></ul>
+        </section>
+
+        <section class="panel" id="panel-localai">
+          <h2>LOCAL AI</h2>
+          <dl class="kv" id="localai-kv"></dl>
+          <div class="muted" id="localai-orchestration" hidden></div>
+          <div class="row">
+            <button class="btn btn-ghost" id="btn-localai-start" type="button">START</button>
+            <button class="btn btn-ghost" id="btn-localai-stop" type="button">STOP</button>
+            <button class="btn btn-ghost" id="btn-localai-refresh" type="button">REFRESH</button>
+            <button class="btn btn-ghost" id="btn-localai-test" type="button" title="Run a real inference test">TEST</button>
+          </div>
+          <div class="row">
+            <select id="localai-catalog" class="mini-select" aria-label="Model to download" title="Choose a model to download"></select>
+            <button class="btn btn-ghost" id="btn-localai-pull" type="button" title="Download the selected model">DOWNLOAD</button>
+          </div>
+          <div class="progress-track" id="localai-progress-track" hidden>
+            <div class="progress-bar" id="localai-progress-bar"></div>
+          </div>
+          <div class="muted" id="localai-progress-text"></div>
+          <ul class="task-list" id="localai-models"></ul>
+          <div class="muted" id="localai-setup-hint" hidden></div>
+        </section>
+
+        <section class="panel" id="panel-voice">
+          <h2>VOICE</h2>
+          <dl class="kv" id="voice-kv"></dl>
+          <div class="row">
+            <label class="mini-label" for="wake-mode">WAKE</label>
+            <select id="wake-mode" class="mini-select">
+              <option value="OFF">OFF</option>
+              <option value="CLAP_WAKE">CLAP</option>
+              <option value="WAKE_WORD">WAKE WORD</option>
+              <option value="CLAP_AND_WAKE_WORD">CLAP + WORD</option>
+            </select>
+            <button class="btn btn-ghost" id="btn-listen" type="button" title="Listen once through the runtime STT">LISTEN</button>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-security">
+          <h2>SECURITY</h2>
+          <dl class="kv" id="security-kv"></dl>
+          <div class="row">
+            <button class="btn btn-ghost" id="btn-scan" type="button">RESCAN</button>
+            <button class="btn btn-ghost" id="btn-doctor" type="button">DOCTOR</button>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-companion">
+          <h2>COMPANION (MOBILE)</h2>
+          <dl class="kv" id="companion-kv"></dl>
+          <div class="row">
+            <button class="btn btn-ghost" id="btn-companion-pair" type="button" title="Create a single-use pairing code + QR">PAIR NEW PHONE</button>
+            <button class="btn btn-ghost" id="btn-companion-connect" type="button">CONNECT</button>
+            <button class="btn btn-ghost" id="btn-companion-sendfile" type="button" title="Send one file to a paired phone — the phone approves first">SEND FILE</button>
+            <button class="btn btn-ghost" id="btn-companion-refresh" type="button">REFRESH</button>
+          </div>
+          <div id="companion-qr" class="companion-qr" hidden></div>
+          <div class="muted" id="companion-pair-info" hidden></div>
+          <ul class="task-list" id="companion-devices"></ul>
+        </section>
+
+        <section class="panel" id="panel-approvals">
+          <h2>APPROVAL REQUESTS</h2>
+          <div id="approval-list" class="approval-list">
+            <p class="muted">No pending approvals.</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="console">
+        <div class="console-head">
+          <span class="dot"></span>
+          <span id="console-title">AI CONSOLE</span>
+          <span class="spacer"></span>
+          <span class="muted" id="chat-current">&mdash;</span>
+          <span class="muted" id="console-engine">&mdash;</span>
+        </div>
+
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+
+        <div class="attach-strip" id="attach-strip" hidden></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <span class="prompt-mark">&gt;</span>
+          <textarea
+            id="input"
+            class="input"
+            rows="1"
+            maxlength="8000"
+            placeholder="Ask BY AI to do something, or type a goal and press Enter"
+            aria-label="Message to BY AI"
+          ></textarea>
+          <select id="mode" class="mode" aria-label="Agent mode">
+            <option value="GENERAL">GENERAL</option>
+            <option value="DEVELOPER">DEVELOPER</option>
+            <option value="DEBUGGER">DEBUGGER</option>
+            <option value="RESEARCHER">RESEARCHER</option>
+            <option value="SECURITY">SECURITY</option>
+          </select>
+          <button class="btn btn-ghost" id="btn-attach" type="button" title="Attach files — stored locally, validated, never executed">ATTACH</button>
+          <button class="mic" id="btn-mic" type="button" title="Toggle the runtime microphone" aria-label="Microphone">
+            <span class="mic-glyph" id="mic-glyph">MIC</span>
+          </button>
+          <button class="btn btn-send" id="btn-send" type="submit">SEND</button>
+          <button class="btn btn-stop" id="btn-stop" type="button" title="Reject pending approvals and stop">STOP</button>
+        </form>
+        <div class="composer-hint muted" id="composer-hint">
+          Enter to send &middot; Shift+Enter for a new line &middot; attach or drop files to share them with BY AI &middot; approvals pause the agent until you decide
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="attach-preview-overlay" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <span id="attach-preview-title">ATTACHMENT</span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost" id="attach-preview-close" type="button">CLOSE</button>
+        </div>
+        <pre class="preview-body" id="attach-preview-body"></pre>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span id="sb-runtime">runtime: &mdash;</span>
+      <span id="sb-workspace">workspace: &mdash;</span>
+      <span id="sb-port">port 3000: &mdash;</span>
+      <span class="spacer"></span>
+      <span id="sb-electron">electron: &mdash;</span>
+    </footer>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

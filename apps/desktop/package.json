@@ -1,0 +1,80 @@
+{
+  "name": "@by-ai-lab/desktop",
+  "version": "1.0.0",
+  "description": "BY AI Windows desktop application (Electron) - the same local runtime the CLI uses",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/main/index.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
+    "start": "electron .",
+    "dev": "node scripts/build.mjs --dev && electron .",
+    "package": "node scripts/build.mjs && electron-builder --dir",
+    "dist": "node scripts/build.mjs && electron-builder --win nsis --publish never",
+    "dist:portable": "node scripts/build.mjs && electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "@by-ai-lab/router": "*",
+    "@by-ai-lab/runtime": "*",
+    "dompurify": "^3.4.8",
+    "electron": "44.4.5",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "marked": "^14.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "build": {
+    "appId": "com.by-ai-lab.desktop",
+    "productName": "BY AI",
+    "copyright": "BY AI LAB",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build",
+        "to": "build",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BY AI",
+      "menuCategory": "BY AI LAB",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "BY AI Setup ${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "BY AI ${version} Portable.${ext}"
+    }
+  }
+}

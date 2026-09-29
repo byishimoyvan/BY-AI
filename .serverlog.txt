@@ -1,0 +1,59 @@
+▲ Next.js 16.3.6 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.211:3000
+- Environments: .env.local
+✓ Ready in 684ms
+✓ Running next.config.ts took 247ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ POST /api/auth/signup 200 in 5.0s (next.js: 2.9s, proxy.ts: 377ms, application-code: 1707ms)
+ POST /api/auth/login 200 in 2.4s (next.js: 2.1s, proxy.ts: 46ms, application-code: 269ms)
+ GET /api/auth/session 200 in 626ms (next.js: 553ms, proxy.ts: 20ms, application-code: 53ms)
+ POST /api/auth/login 200 in 445ms (next.js: 21ms, proxy.ts: 54ms, application-code: 370ms)
+ GET /api/auth/session 200 in 49ms (next.js: 5ms, proxy.ts: 18ms, application-code: 25ms)
+ POST /api/agent/run 200 in 119s (next.js: 2.7s, proxy.ts: 22ms, application-code: 116s)
+ POST /api/auth/login 200 in 314ms (next.js: 16ms, proxy.ts: 38ms, application-code: 260ms)
+ POST /api/agent/run 500 in 35.6min (next.js: 4ms, proxy.ts: 11ms, application-code: 35.6min)
+○ Compiling /login ...
+ GET /login?next=%2Fdashboard 200 in 7.7s (next.js: 7.3s, proxy.ts: 38ms, application-code: 430ms)
+ GET /login?next=%2Fdashboard 200 in 5.4s (next.js: 831ms, proxy.ts: 1396ms, application-code: 3.2s)
+○ Compiling /api/auth/login ...
+ GET /login?next=%2Fdashboard 200 in 1061ms (next.js: 475ms, proxy.ts: 123ms, application-code: 463ms)
+ POST /api/auth/login 401 in 15.5s (next.js: 12.1s, proxy.ts: 176ms, application-code: 3.1s)
+○ Compiling /signup ...
+ GET /signup 200 in 51s (next.js: 48s, proxy.ts: 2.3s, application-code: 301ms)
+ GET /signup 200 in 7.9s (next.js: 543ms, proxy.ts: 1814ms, application-code: 5.5s)
+○ Compiling /api/auth/signup ...
+ POST /api/auth/signup 200 in 8.9s (next.js: 6.8s, proxy.ts: 58ms, application-code: 2.1s)
+○ Compiling /dashboard ...
+ GET /dashboard 200 in 7.6s (next.js: 6.1s, proxy.ts: 28ms, application-code: 1407ms)
+ GET /dashboard 200 in 825ms (next.js: 18ms, proxy.ts: 31ms, application-code: 776ms)
+○ Compiling /chat ...
+ GET /chat 200 in 6.9s (next.js: 6.3s, proxy.ts: 167ms, application-code: 422ms)
+ GET /chat 200 in 267ms (next.js: 37ms, proxy.ts: 54ms, application-code: 176ms)
+ GET /chat 200 in 360ms (next.js: 59ms, proxy.ts: 43ms, application-code: 258ms)
+ GET /terminal 200 in 3.4s (next.js: 3.1s, proxy.ts: 19ms, application-code: 239ms)
+ GET /api/settings 200 in 6.6s (next.js: 4.8s, proxy.ts: 43ms, application-code: 1697ms)
+ GET /api/settings 200 in 177ms (next.js: 20ms, proxy.ts: 72ms, application-code: 85ms)
+○ Compiling /settings ...
+ GET /settings 200 in 20.3s (next.js: 18.7s, proxy.ts: 1069ms, application-code: 535ms)
+○ Compiling /api/settings ...
+ GET /api/settings 200 in 13.7s (next.js: 12.4s, proxy.ts: 202ms, application-code: 1122ms)
+ GET /api/settings 200 in 169ms (next.js: 15ms, proxy.ts: 39ms, application-code: 115ms)
+ GET /chat 200 in 1025ms (next.js: 606ms, proxy.ts: 79ms, application-code: 340ms)
+○ Compiling /api/chat ...
+ POST /api/chat 200 in 9.8s (next.js: 7.6s, proxy.ts: 126ms, application-code: 2.1s)
+ POST /api/chat 400 in 300ms (next.js: 24ms, proxy.ts: 123ms, application-code: 153ms)
+ GET /chat 200 in 2.2s (next.js: 1544ms, proxy.ts: 102ms, application-code: 541ms)
+ GET /chat 200 in 6.6s (next.js: 3.2s, proxy.ts: 309ms, application-code: 3.1s)
+○ Compiling /api/settings ...
+ POST /api/chat 400 in 10.0s (next.js: 7.5s, proxy.ts: 623ms, application-code: 1948ms)
+ GET /chat 200 in 1697ms (next.js: 1039ms, proxy.ts: 97ms, application-code: 561ms)
+ GET /api/settings 200 in 15.4s (next.js: 12.6s, proxy.ts: 66ms, application-code: 2.7s)
+ GET /api/settings 200 in 184ms (next.js: 23ms, proxy.ts: 58ms, application-code: 103ms)
+ GET /chat 200 in 1904ms (next.js: 1486ms, proxy.ts: 60ms, application-code: 358ms)

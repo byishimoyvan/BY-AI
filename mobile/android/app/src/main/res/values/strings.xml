@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BY AI</string>
+    <string name="pair_hint">Enter the pairing code shown on BY AI Desktop</string>
+</resources>

@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/agent/run/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"C:\\Users\\Lenovo\\Desktop\\BY AI\\apps\\web\\src\\app\\api\\agent\\run\\route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};

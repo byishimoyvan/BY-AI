@@ -1,0 +1,12 @@
+{
+  "name": "@by-ai-lab/mock-device",
+  "version": "1.0.0",
+  "description": "DEMO/MOCK connector for BY AI Phase 8 authorized-device pipeline (no real network, clearly labeled)",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@by-ai-lab/runtime": "workspace:*"
+  }
+}

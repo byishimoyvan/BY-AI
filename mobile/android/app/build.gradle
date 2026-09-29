@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'ai.by.mobile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ai.by.mobile"
+        minSdk 24          // Android 7.0 — covers EncryptedSharedPreferences
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            // No keystore is committed (never put signing secrets in the repo).
+            // Set these in ~/.gradle/gradle.properties or via environment when
+            // you actually want a signed release build.
+            def storeFileProp = project.findProperty('BYAI_RELEASE_STORE_FILE')
+            if (storeFileProp != null) {
+                storeFile file(storeFileProp)
+                storePassword project.findProperty('BYAI_RELEASE_STORE_PASSWORD')
+                keyAlias project.findProperty('BYAI_RELEASE_KEY_ALIAS')
+                keyPassword project.findProperty('BYAI_RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (project.findProperty('BYAI_RELEASE_STORE_FILE') != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'   // EncryptedSharedPreferences
+    implementation 'androidx.webkit:webkit:1.11.0'                     // secure WebView glue
+}

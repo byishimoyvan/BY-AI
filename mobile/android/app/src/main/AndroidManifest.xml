@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet: reach the BY AI relay on the LAN or over the configured relay. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Camera is OPTIONAL and only used when the user taps "Scan QR" or
+         "Take photo" — BY AI never records anything silently. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Microphone is OPTIONAL, requested only when the user taps MIC.
+         There is NO background/wake-word recording in the Android app. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Push notifications on Android 13+ require asking the user. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.Byai"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="false">
+
+        <!-- usesCleartextTraffic is true ONLY because the development relay is
+             plain HTTP on the LAN. The companion talks only to the user's own
+             relay URL (stored encrypted) — never to arbitrary hosts. -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

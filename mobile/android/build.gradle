@@ -1,0 +1,6 @@
+// BY AI Android — top-level build file.
+// Plugin versions are pinned; the Android Gradle Plugin requires JDK 17+
+// and an installed Android SDK (see mobile/android/README.md).
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

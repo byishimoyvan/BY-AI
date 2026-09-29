@@ -1,0 +1,22 @@
+{
+  "name": "@by-ai-lab/cli",
+  "version": "1.0.0",
+  "description": "BY AI local CLI (byai): status, doctor, projects, scheduler, devices, security, controlled terminal, agent",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "byai": "./bin/byai.cjs"
+  },
+  "dependencies": {
+    "@by-ai-lab/agent": "*",
+    "@by-ai-lab/ai": "*",
+    "@by-ai-lab/executor": "*",
+    "@by-ai-lab/router": "*",
+    "@by-ai-lab/security": "*",
+    "@by-ai-lab/runtime": "*"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

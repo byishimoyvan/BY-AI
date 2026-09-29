@@ -1,0 +1,15 @@
+{
+  "name": "@by-ai-lab/wake-service",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@by-ai-lab/voice": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

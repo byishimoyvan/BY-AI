@@ -1,0 +1,31 @@
+{
+  "name": "@by-ai-lab/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@by-ai-lab/agent": "*",
+    "@by-ai-lab/ai": "*",
+    "@by-ai-lab/database": "*",
+    "@by-ai-lab/router": "*",
+    "@by-ai-lab/security": "*",
+    "@by-ai-lab/shared": "*",
+    "@by-ai-lab/tools": "*",
+    "@by-ai-lab/ui": "*",
+    "@monaco-editor/react": "^4.7.0",
+    "next": "16.3.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

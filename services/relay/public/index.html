@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>BY AI</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ============ PAIRING (shown until a device token exists) ============ -->
+  <section id="screen-pairing" class="screen" hidden>
+    <div class="pair-wrap">
+      <div class="pair-logo">BY AI</div>
+      <div class="pair-sub">YOUR AI. YOUR DEVICES. YOUR CONTROL.</div>
+
+      <div class="pair-card">
+        <h2>PAIR WITH</h2>
+        <p id="pair-desktop-name">BY AI Desktop</p>
+        <p class="muted">Windows PC</p>
+
+        <ol class="pair-steps">
+          <li>On the PC open <strong>Settings → Devices → Pair New Phone</strong></li>
+          <li>Enter the pairing code shown there</li>
+        </ol>
+
+        <input id="pair-code" class="pair-input" inputmode="text" autocomplete="one-time-code"
+               maxlength="9" placeholder="ABCD-1234" aria-label="Pairing code" />
+        <input id="pair-name" class="pair-input" maxlength="40" placeholder="Phone name (e.g. My Phone)"
+               aria-label="Phone name" />
+        <button id="btn-pair" class="btn-gold" type="button">PAIR</button>
+        <p id="pair-error" class="pair-error" hidden></p>
+      </div>
+
+      <p class="pair-note">Pairing codes are single-use and expire in 10 minutes.
+        This device stores its own secret token; the PC never sees it.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN APP ============ -->
+  <main id="screen-main" hidden>
+    <header class="m-header">
+      <div class="m-brand">BY AI</div>
+      <button id="btn-tts-stop" class="link" hidden>STOP VOICE</button>
+      <div class="m-conn" id="m-conn">CONNECTING</div>
+    </header>
+
+    <!-- INCOMING FILE (secure transfer): explicit consent before any bytes -->
+    <section id="file-offer" class="file-offer" hidden>
+      <div class="file-offer-title">INCOMING FILE</div>
+      <div class="file-offer-meta" id="file-offer-meta">—</div>
+      <div class="file-offer-progress" id="file-offer-progress" hidden>
+        <div class="file-offer-bar"><div id="file-offer-fill"></div></div>
+        <div class="file-offer-pct" id="file-offer-pct">0%</div>
+      </div>
+      <div class="file-offer-actions">
+        <button id="btn-file-reject" class="btn-ghost" type="button">REJECT</button>
+        <button id="btn-file-accept" class="btn-gold" type="button">ACCEPT</button>
+      </div>
+      <div class="file-offer-status" id="file-offer-status"></div>
+    </section>
+
+    <div class="m-screens">
+      <!-- HOME -->
+      <section id="m-home" class="m-screen">
+        <div class="hero">
+          <div class="hero-greeting" id="hero-greeting">Good day.</div>
+          <div class="hero-row"><span class="dot" id="hero-pc-dot"></span><span id="hero-pc">PC: connecting…</span></div>
+          <div class="hero-grid">
+            <div><span class="k">AI</span><span class="v" id="hero-ai">—</span></div>
+            <div><span class="k">SECURITY</span><span class="v" id="hero-sec">—</span></div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">RECENT ALERTS</h3>
+        <div id="home-alerts" class="stack"></div>
+
+        <h3 class="sec-title">QUICK ACTIONS</h3>
+        <div class="quick">
+          <button class="quick-btn" data-nav="chat">Ask BY AI</button>
+          <button class="quick-btn" data-nav="security">Security</button>
+          <button class="quick-btn" data-nav="devices">Devices</button>
+          <button class="quick-btn" data-nav="notifications">Notifications</button>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="m-chat" class="m-screen" hidden>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="chat-bar" autocomplete="off">
+          <input id="chat-input" maxlength="4000" placeholder="Type a message…" aria-label="Message" />
+          <button id="btn-chat-mic" class="btn-mic" type="button" title="Voice input">MIC</button>
+          <button id="btn-chat-send" class="btn-gold" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- SECURITY -->
+      <section id="m-security" class="m-screen" hidden>
+        <div class="sec-hero">
+          <div class="k">SYSTEM STATUS</div>
+          <div class="big"><span class="dot"></span> MONITORING</div>
+          <div id="sec-alerts-line" class="muted">Alerts: —</div>
+        </div>
+        <h3 class="sec-title">ALERTS</h3>
+        <div id="sec-alerts" class="stack"></div>
+      </section>
+
+      <!-- DEVICES -->
+      <section id="m-devices" class="m-screen" hidden>
+        <h3 class="sec-title">MY DEVICES</h3>
+        <div id="device-list" class="stack"></div>
+      </section>
+
+      <!-- COMMANDS -->
+      <section id="m-commands" class="m-screen" hidden>
+        <h3 class="sec-title">REMOTE COMMANDS</h3>
+        <p class="muted">Read-only checks that run on your PC. Nothing here can change
+        or delete anything on the computer.</p>
+        <div id="command-list" class="stack"></div>
+        <div id="command-result" class="card" hidden>
+          <div class="row-between">
+            <div class="k" id="cmd-result-title">Result</div>
+            <button id="btn-cmd-dismiss" class="link">Dismiss</button>
+          </div>
+          <div id="cmd-result-body" class="cmd-out"></div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section id="m-notifications" class="m-screen" hidden>
+        <div class="row-between">
+          <h3 class="sec-title">NOTIFICATIONS</h3>
+          <button id="btn-notif-clear" class="link">Mark all read</button>
+        </div>
+        <div id="notif-list" class="stack"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="m-settings" class="m-screen" hidden>
+        <h3 class="sec-title">SETTINGS</h3>
+        <div class="stack">
+          <div class="card"><div class="k">Desktop version</div><div id="set-desktop-version">—</div></div>
+          <div class="card"><div class="k">Protocol version</div><div>1</div></div>
+          <div class="card"><div class="k">Environment</div><div id="set-env">—</div></div>
+        </div>
+        <h3 class="sec-title">PRIVACY</h3>
+        <div class="card">
+          <p class="muted">Synchronized: security alerts, device status, investigations.
+          Never synchronized: passwords, keys, cookies, microphone recordings, environment secrets.</p>
+        </div>
+        <button id="btn-signout" class="btn-danger">Sign out</button>
+      </section>
+    </div>
+
+    <!-- APPROVAL SHEET -->
+    <div id="approval-sheet" class="sheet" hidden>
+      <div class="sheet-card">
+        <h3>ACTION REQUIRES APPROVAL</h3>
+        <div class="k">Action</div><div id="apr-action" class="v-big">—</div>
+        <div class="k">Target</div><div id="apr-target">—</div>
+        <div class="k">Reason</div><div id="apr-reason">—</div>
+        <div class="k">Impact</div><div id="apr-impact">—</div>
+        <div class="k">Risk</div><div id="apr-risk">—</div>
+        <div class="k">Exact operation</div><div id="apr-operation" class="mono">—</div>
+        <div class="apr-buttons">
+          <button id="btn-approve" class="btn-gold hold">Hold to approve</button>
+          <button id="btn-reject" class="btn-danger">Reject</button>
+        </div>
+        <p class="muted">Approving authorizes THIS action only. Requests expire.</p>
+      </div>
+    </div>
+
+    <nav class="m-nav">
+      <button data-nav="home">Home</button>
+      <button data-nav="chat">Chat</button>
+      <button data-nav="security">Security</button>
+        <button data-nav="devices">Devices</button>
+        <button data-nav="commands">Commands</button>
+        <button data-nav="settings">Settings</button>
+    </nav>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

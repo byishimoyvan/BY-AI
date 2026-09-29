@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BY AI launch/splash theme: dark, no toolbar, gold window background. -->
+    <style name="Theme.Byai" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/byai_bg</item>
+        <item name="android:statusBarColor">@color/byai_bg</item>
+        <item name="android:navigationBarColor">@color/byai_bg</item>
+        <item name="android:colorAccent">@color/byai_gold</item>
+    </style>
+</resources>
